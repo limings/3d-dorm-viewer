@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>日式实木 · 两室一厅 3D 效果</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#e9e4da;font-family:"PingFang SC","Microsoft YaHei",sans-serif;color:#3b3228}
+  #app{position:fixed;inset:0}
+  .panel{position:fixed;left:16px;top:16px;width:248px;z-index:20;background:rgba(250,246,238,.92);border:1px solid #d8cbb6;border-radius:10px;padding:14px 16px;box-shadow:0 6px 24px rgba(60,40,20,.12);backdrop-filter:blur(6px)}
+  .panel h1{font-size:17px;margin:0 0 4px;letter-spacing:2px}
+  .panel .sub{font-size:12px;color:#8a7864;margin-bottom:10px}
+  .views{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  button{font:inherit;font-size:13px;padding:7px 4px;border:1px solid #c9b79c;background:#fffaf1;color:#4a3b2c;border-radius:6px;cursor:pointer}
+  button:hover{background:#f1e6d3}
+  button.on{background:#8b6a46;color:#fff;border-color:#8b6a46}
+  .row{display:flex;gap:6px;margin-top:8px}
+  .row button{flex:1}
+  .notes{position:fixed;right:16px;top:16px;width:290px;max-height:calc(100% - 32px);overflow:auto;z-index:20;background:rgba(250,246,238,.92);border:1px solid #d8cbb6;border-radius:10px;padding:12px 16px;font-size:12.5px;line-height:1.65;box-shadow:0 6px 24px rgba(60,40,20,.12);backdrop-filter:blur(6px)}
+  .notes.hidden{display:none}
+  .notes h2{font-size:14px;margin:6px 0 2px;color:#6d5235}
+  .notes ul{margin:0;padding-left:18px}
+  .sw{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:4px;border:1px solid rgba(0,0,0,.15)}
+  .label{font-size:12px;background:rgba(255,250,240,.85);border:1px solid #cdb999;border-radius:4px;padding:2px 6px;color:#4a3b2c;white-space:nowrap;text-align:center;line-height:1.3}
+  .hint{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:20;font-size:12px;color:#7a6a58;background:rgba(250,246,238,.82);padding:4px 10px;border-radius:12px}
+  body.shot .panel,body.shot .notes,body.shot .hint{display:none}
+</style>
+<script type="importmap">
+{ "imports": { "three": "/vendor/build/three.module.js", "three/addons/": "/vendor/examples/jsm/" } }
+</script>
+</head>
+<body>
+<div id="app"></div>
+<div class="panel">
+  <h1>日式实木 · 落地版 2.0</h1>
+  <div class="sub">两室一厅一厨一卫 · 约 52 ㎡（按实战尺度优化）</div>
+  <div class="views" id="views"></div>
+  <div class="row"><button id="ceil">吊顶：关</button><button id="ao">阴影：开</button></div>
+  <div class="row"><button id="day">日光</button><button id="dusk">黄昏</button><button id="toggleNotes">设计说明</button></div>
+</div>
+<div class="notes hidden" id="notes">
+  <h2>设计理念</h2>
+  原木 · 素白 · 留白。以浅色白橡木为主材，搭配桧木、榻榻米、和纸障子与亚麻织物，低重心家具，让小户型显得通透安静。
+  <h2>主材</h2>
+  <ul>
+    <li><span class="sw" style="background:#cfa472"></span>白橡木实木地板（东西向铺贴）</li>
+    <li><span class="sw" style="background:#e6cfa6"></span>桧木（卫浴防滑格栅、阳台木平台）</li>
+    <li><span class="sw" style="background:#f3eee4"></span>暖白艺术涂料墙面</li>
+    <li><span class="sw" style="background:#c8c08a"></span>蔺草榻榻米（卧室B地台）</li>
+    <li><span class="sw" style="background:#f6f1e4"></span>和纸障子推拉门 / 窗</li>
+    <li><span class="sw" style="background:#2f4766"></span>藏青暖帘（厨房入口）</li>
+  </ul>
+  <h2>v2.0 实战优化要点</h2>
+  <ul>
+    <li><b>玄关</b>：齐平石材落尘区（扫地机无障碍）+ 通顶悬浮鞋柜 + 底部扫地机基站。</li>
+    <li><b>客厅 15.7㎡</b>：去传统电视墙，改用东南角可旋转实木画架电视；餐厅缩窄至68cm配可收起矮凳，保通95cm+主通道；内嵌式冰箱外移至餐边。</li>
+    <li><b>卧室A 10.8㎡</b>：齐边低床架，通顶衣柜移至南墙，床尾释放88cm宽敞过道；西墙增设紧凑书桌。</li>
+    <li><b>卧室B 12.1㎡</b>：抽屉式地台和室（告别反人类翻盖），壁龛挂轴插花，西向障子门通阳台。</li>
+    <li><b>阳台 4.4㎡</b>：北端内嵌白橡木洗烘家政柜，中南段保留桧木缘侧休闲区，西窗配隔热蜂巢帘。</li>
+    <li><b>厨房 4.9㎡</b>：冰箱外移后释放 2.55m 完整一字型台面；门口加装极窄吊轨玻璃推拉门+藏青暖帘。</li>
+    <li><b>卫生间 4.0㎡</b>：一字型三段干湿分离（洗手台→马桶→南端通宽淋浴房），防滑莱姆石砖替代木格栅。</li>
+    <li><b>门窗隔音</b>：卧室与卫生间改回白橡木隔音平开门，兼顾颜值与睡眠私密性。</li>
+  </ul>
+</div>
+<div class="hint">左键旋转 · 右键平移 · 滚轮缩放</div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

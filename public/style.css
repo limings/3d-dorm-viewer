@@ -1,0 +1,80 @@
+* { box-sizing:border-box }
+:root { font-family:Inter,"Microsoft YaHei","Segoe UI",sans-serif; color:#183239; background:#eaf0ee }
+body { margin:0 }
+button,input { font:inherit }
+button { cursor:pointer; color:inherit }
+button:focus-visible,input:focus-visible { outline:2px solid #12a989; outline-offset:2px }
+[hidden] { display:none !important }
+.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+header { height:60px; display:flex; align-items:center; gap:12px; padding:0 25px; background:#142b2e; color:#eff8f4 }
+header strong { font-size:17px; letter-spacing:.025em }
+.brand-mark { width:24px; height:15px; border:2px solid #83e7cc; box-shadow:0 5px #337a6d; transform:skewY(-12deg); margin-right:5px }
+.header-context { padding-left:17px; border-left:1px solid #4f6567; color:#c0d3cf; font-size:13px }
+main { display:grid; grid-template-columns:265px minmax(0,1fr); height:calc(100dvh - 60px); min-height:490px }
+aside { display:flex; flex-direction:column; min-height:0; background:#f9fcfa; padding:22px 18px 15px; border-right:1px solid #d2e0da }
+h1,h2,p { margin:0 }
+h1 { font-size:27px }
+.project-name p,#roomHint p { color:#536c64; font-size:13px; line-height:1.6; margin-top:5px }
+aside section { margin-top:18px; padding-top:17px; border-top:1px solid #d6e1dd }
+aside h2 { font-size:14px; margin-bottom:10px }
+#floorList { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px }
+#floorList button { border:1px solid #cddbd4; border-radius:4px; background:#fff; padding:6px 2px; font-size:13px }
+#floorList button:first-child { grid-column:span 2 }
+#floorList button:hover,.room-row:hover { background:#edf7f1 }
+#floorList button.active { border-color:#449d83; background:#d9f4e8; color:#0c6451; font-weight:700 }
+#roomPanel { display:flex; flex:1; flex-direction:column; min-height:0 }
+.section-heading { display:flex; justify-content:space-between; gap:6px }
+#roomCount { font-size:12px; color:#59766d }
+#roomSearch { width:100%; padding:7px 9px; border:1px solid #cddbd4; border-radius:4px; font-size:13px; color:#17342d; background:#fff }
+#roomList { display:flex; flex-direction:column; overflow:auto; margin-top:8px }
+.room-section h3 { margin:10px 2px 3px; font-size:12px; color:#526760 }
+.room-row { display:flex; align-items:center; gap:6px; width:100%; border:0; background:transparent; border-radius:4px; padding:6px 5px; font-size:13px; text-align:left }
+.room-row.active { background:#d9f4e8;color:#0c6451 }
+.room-row .num { color:#527168; font:12px Consolas,monospace }
+.room-row .route-dot { width:7px;height:7px;border-radius:50%;margin-left:auto;background:#21a489 }
+.room-row .route-dot.reference { background:#4d9fc2 }
+.empty { margin:12px 0;color:#5b746a;font-size:13px }
+article { min-width:0; min-height:0; padding:14px 18px 10px; display:flex; flex-direction:column }
+.topbar { display:flex; flex-wrap:wrap; align-items:center; gap:7px; margin-bottom:13px; min-height:32px; font-size:14px }
+.topbar button { color:#1e6357; padding:6px 9px; background:#f9fffb; border:1px solid #ccdcd4; border-radius:4px }
+.topbar [aria-current] { font-weight:700 }
+.crumb { display:flex;align-items:center;gap:7px }
+.crumb::before { content:"/";color:#7c9189 }
+#roomName { font-weight:700 }
+#stage { position:relative; flex:1; min-height:0; isolation:isolate; overflow:hidden; border-radius:7px; background:#11262c }
+#canvasHost,#tags { position:absolute; inset:0 }
+canvas { display:block; touch-action:none }
+#tags { pointer-events:none; overflow:hidden }
+.room-tag { position:absolute; transform:translate(-50%,-50%); background:#163738e6; color:#ceeee2; border:1px solid #517776; border-radius:3px; font-size:11px; padding:2px 4px; white-space:nowrap; pointer-events:auto }
+.room-tag.selected { background:#bee9dd; color:#153733 }
+#summary,#message,#legend,#inspector,.tools { position:absolute; z-index:2; border:1px solid #45686a; border-radius:5px; background:#173337f2; color:#e0eeeb }
+#summary { top:13px; left:13px; padding:7px 11px; font-size:13px; pointer-events:none }
+#message { top:50%; left:50%; transform:translate(-50%,-50%); padding:13px 18px; font-size:14px; white-space:nowrap }
+#legend { display:flex; flex-wrap:wrap; gap:13px; bottom:13px; left:13px; padding:7px 9px; font-size:12px }
+#legend span { display:flex; align-items:center; gap:5px }
+#legend span::before { content:""; width:14px; height:3px; border-radius:2px; background:var(--swatch) }
+#legend .cable { --swatch:#f1ae50 } #legend .tray { --swatch:#baaaef } #legend .detail { --swatch:#68e2dc }
+#inspector { bottom:52px; left:13px; width:min(320px,calc(100% - 25px)); max-height:47%; overflow:auto; padding:11px 13px; font-size:13px }
+#inspector strong { display:block; margin-bottom:8px; color:#b1f1dc }
+#inspector button { float:right; border:0; background:none; color:#e1f1ea; font-size:17px }
+#inspector dl { display:grid; grid-template-columns:auto 1fr; gap:6px 11px; margin:0 }
+#inspector dt { color:#a5c5be } #inspector dd { margin:0; overflow-wrap:anywhere }
+#inspector p { margin-top:9px; line-height:1.55; color:#c0d9d2 }
+.tools { display:flex; right:13px; bottom:13px }
+.tools button { padding:5px 11px; border:0; background:none; color:inherit; font-size:17px }
+.tools button+button { border-left:1px solid #45686a }
+footer { display:flex; justify-content:space-between; gap:7px; padding-top:8px; font-size:12px; color:#506b62 }
+@media(max-width:800px) { main { grid-template-columns:205px minmax(0,1fr) } aside { padding:14px 12px } article { padding:11px 10px } }
+@media(max-width:600px) {
+  header { height:44px; padding:0 14px; font-size:14px } .header-context { display:none }
+  main { display:flex; flex-direction:column; height:calc(100dvh - 44px); min-height:620px }
+  aside { display:block; padding:7px 9px; border:0 } .project-name,aside h2,#roomHint { display:none }
+  aside section { margin:0; padding:0; border:0 }
+  #floorList { display:flex; flex-wrap:wrap } #floorList button { flex:1; min-width:33px; padding:5px 3px }
+  #roomPanel { margin-top:6px } .section-heading { display:none } #roomList { flex-direction:row; max-height:65px; margin:3px 0 0; gap:4px } 
+  .room-section { display:flex; gap:4px } .room-section h3 { display:none } .room-row { white-space:nowrap; border:1px solid #cedbd4; padding:4px; align-self:flex-start }
+  article { flex:1; padding:4px 8px 6px } .topbar { margin-bottom:5px; font-size:12px }
+  #legend { gap:7px; left:7px; bottom:8px; font-size:10px } #legend span::before { width:8px }
+  #summary { left:7px; top:8px; font-size:11px } #inspector { bottom:42px; left:7px } .tools { right:6px;bottom:8px }
+  .tools button { padding:3px 7px } footer { font-size:10px }
+}

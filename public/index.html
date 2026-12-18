@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>金科学生宿舍 · 3D 布线图</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="importmap">
+    {"imports":{"three":"/vendor/build/three.module.js","three/addons/":"/vendor/examples/jsm/"}}
+  </script>
+</head>
+<body>
+  <header>
+    <span class="brand-mark" aria-hidden="true"></span>
+    <strong>金科学生宿舍</strong>
+    <span class="header-context">江宁校区 / 智能化施工图</span>
+  </header>
+  <main>
+    <aside>
+      <div class="project-name"><h1>3D 布线图</h1><p>南楼 · 北楼 · 门厅连廊</p></div>
+      <section>
+        <h2>楼层</h2>
+        <div id="floorList" aria-label="选择楼层"></div>
+      </section>
+      <section id="roomPanel" hidden>
+        <div class="section-heading"><h2>房间</h2><span id="roomCount"></span></div>
+        <label class="sr-only" for="roomSearch">搜索房间</label>
+        <input id="roomSearch" type="search" placeholder="搜索房间或区域">
+        <div id="roomList"></div>
+      </section>
+      <section id="roomHint"><p>点选模型或左侧楼层，查看房间和布线。</p></section>
+    </aside>
+    <article>
+      <nav class="topbar" aria-label="当前位置">
+        <button id="home" aria-current="page">整栋楼宇</button>
+        <span id="floorCrumb" class="crumb" hidden><button id="upFloor"></button></span>
+        <span id="roomCrumb" class="crumb" hidden><span id="roomName"></span></span>
+      </nav>
+      <div id="stage">
+        <div id="canvasHost" aria-label="宿舍楼三维模型"></div>
+        <div id="tags"></div>
+        <div id="summary"></div>
+        <div id="message" role="status">正在读取三维模型…</div>
+        <div id="legend" hidden>
+          <span class="cable">平面布线</span>
+          <span class="tray">桥架</span>
+          <span class="detail">房型大样投影</span>
+        </div>
+        <div id="inspector" hidden></div>
+        <div class="tools">
+          <button id="zoomIn" aria-label="放大" title="放大">＋</button>
+          <button id="zoomOut" aria-label="缩小" title="缩小">−</button>
+          <button id="fit" aria-label="居中" title="居中">⛶</button>
+        </div>
+      </div>
+      <footer><span>拖动旋转 · 右键平移 · 滚轮缩放</span><span id="source">CAD 轴网 2 / C · 竖向示意</span></footer>
+    </article>
+  </main>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
